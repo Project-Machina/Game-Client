@@ -1,5 +1,7 @@
 # Game-Client
 
+> **Legacy, reference only.** This Kotlin/JavaFX client is being rewritten in C++ with Vulkan in `Game-Client-Cpp`. Don't fix or extend it. Use it as the spec for the screens, its FXML/CSS look, and the wire protocol. It does not build (see the TornadoFX gotcha below).
+
 Desktop client for Project Machina, a hacking-sim game. It shows the player's virtual machines, software, processes, logs, hardware, an in-game "internet" browser and a hacked-machines database. It talks to the sibling `Game-Server` over TCP and loads web assets from `Project-Machine-WebServer`.
 
 ## Stack
@@ -34,7 +36,7 @@ Log in as `javatar`. That is the only account the dev server accepts.
 
 ## Known gotchas
 - `tornadofx2:2.0.0-SNAPSHOT` resolves from `mavenLocal()`/jitpack. A fresh machine may fail dependency resolution until TornadoFX 2 is installed locally or a published version is pinned.
-- `InternetModel` loads NPC pages from `http://localhost:8080/npcs/...`, but `Project-Machine-WebServer` listens on **8085** and serves only `/fxml` and `/images`. The in-game browser will not resolve against the current web server without a fix on one side.
+- `InternetModel` loads NPC pages from `http://localhost:8080/npcs/...`. `Project-Machine-WebServer` now serves `/npcs` on **8085** (configurable). This client is left as it is. The C++ client targets `http://<host>:8085/npcs/<path>`.
 - The server address is hard-coded in `Application.init()`.
 - `cache-test/` is gitignored (local SQLite output from `SQLiteCacheTest`).
 - Default branch is `master`.
